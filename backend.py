@@ -2,12 +2,13 @@ import datetime
 
 ordenes_trabajo = []
 contador_serial = 1
+contador_id = 1
 
 def crear_orden(cliente, equipo, descripcion):
-    global contador_serial
+    global contador_serial, contador_id
     fecha_ingreso = datetime.date.today().isoformat()
     orden = {
-        "id": len(ordenes_trabajo) + 1,
+        "id": contador_id,
         "serial": f"{contador_serial:05}",
         "cliente": cliente,
         "equipo": equipo,
@@ -21,6 +22,7 @@ def crear_orden(cliente, equipo, descripcion):
     }
     ordenes_trabajo.append(orden)
     contador_serial += 1
+    contador_id += 1
 
 def listar_ordenes():
     return ordenes_trabajo

@@ -54,6 +54,9 @@ def eliminar_orden_gui():
     id_text = seleccion.split('|')[0].strip()
     id_orden = int(id_text.split(':')[1])
 
+    if not messagebox.askyesno("Confirmar", f"¿Seguro que desea eliminar la orden con ID {id_orden}?"):
+        return
+
     backend.eliminar_orden(id_orden)
     actualizar_lista_gui()
     messagebox.showinfo("Éxito", "Orden eliminada correctamente.")
