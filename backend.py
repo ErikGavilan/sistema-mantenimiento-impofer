@@ -51,4 +51,14 @@ def eliminar_orden(id_orden):
     ordenes_trabajo = [orden for orden in ordenes_trabajo if orden['id'] != id_orden]
 
 def buscar_ordenes(filtro):
-    return [orden for orden in ordenes_trabajo if filtro.lower() in orden['cliente'].lower() or filtro in orden['serial']]
+    # Si el filtro es None o está vacío (o solo tiene espacios), devuelve todas las órdenes
+    if filtro is None or not filtro.strip():
+        return ordenes_trabajo
+
+    # Quita espacios al inicio y al final
+    filtro = filtro.strip()
+
+    return [
+        orden for orden in ordenes_trabajo
+        if filtro.lower() in orden['cliente'].lower() or filtro in orden['serial']
+    ]
