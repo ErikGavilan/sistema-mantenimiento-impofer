@@ -1,4 +1,13 @@
 import datetime
+from enum import Enum
+
+
+class EstadoOrden(str, Enum):
+    POR_REVISION = "Por revisión"
+    EN_REVISION = "En revisión"
+    COTIZACION_ENVIADA = "Cotización enviada"
+    EJECUTANDO = "Ejecutando mantenimiento"
+    FINALIZADO = "Finalizado"
 
 ordenes_trabajo = []
 contador_serial = 1
@@ -18,7 +27,7 @@ def crear_orden(cliente, equipo, descripcion):
         "fecha_inicio_mantenimiento": "",
         "fecha_entrega": "",
         "duracion_mantenimiento": "",
-        "estado": "Por revisión"
+        "estado": "EstadoOrden.POR_REVISION.value"
     }
     ordenes_trabajo.append(orden)
     contador_serial += 1
@@ -33,11 +42,11 @@ def actualizar_orden(id_orden, nuevo_estado):
             orden['estado'] = nuevo_estado
             fecha_actual = datetime.date.today().isoformat()
 
-            if nuevo_estado == "Cotización enviada":
+            if nuevo_estado == EstadoOrden.COTIZACION_ENVIADA:
                 orden['fecha_cotizacion'] = fecha_actual
-            elif nuevo_estado == "Ejecutando mantenimiento":
+            elif nuevo_estado == EstadoOrden.EJECUTANDO:
                 orden['fecha_inicio_mantenimiento'] = fecha_actual
-            elif nuevo_estado == "Finalizado":
+            elif nuevo_estado == EstadoOrden.FINALIZADO:
                 orden['fecha_entrega'] = fecha_actual
                 if orden['fecha_inicio_mantenimiento']:
                     fecha_inicio = datetime.datetime.strptime(orden['fecha_inicio_mantenimiento'], "%Y-%m-%d")
