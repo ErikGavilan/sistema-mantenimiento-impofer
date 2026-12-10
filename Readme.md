@@ -51,7 +51,7 @@ git --version
 Abrir una terminal y ejecutar:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone [URL_DEL_REPOSITORIO](https://github.com/ErikGavilan/sistema-mantenimiento-impofer)
 ```
 
 Ingresar a la carpeta del proyecto:
