@@ -1,5 +1,5 @@
 import datetime
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from enum import Enum
 
 
@@ -104,28 +104,3 @@ class GestorOrdenes:
         filtro = filtro.strip()
         return [o for o in self._ordenes
                 if filtro.lower() in o.cliente.lower() or filtro in o.serial]
-
-
-# Funciones de compatibilidad: la GUI actual las sigue usando.
-# Se eliminan en la limpieza final, cuando Erik cambie la GUI.
-_gestor = GestorOrdenes()
-
-
-def crear_orden(cliente, equipo, descripcion):
-    _gestor.crear(cliente, equipo, descripcion)
-
-
-def listar_ordenes():
-    return [asdict(o) for o in _gestor.listar()]
-
-
-def actualizar_orden(id_orden, nuevo_estado):
-    return _gestor.actualizar_estado(id_orden, nuevo_estado)
-
-
-def eliminar_orden(id_orden):
-    _gestor.eliminar(id_orden)
-
-
-def buscar_ordenes(filtro):
-    return [asdict(o) for o in _gestor.buscar(filtro)]
