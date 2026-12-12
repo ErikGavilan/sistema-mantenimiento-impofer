@@ -5,7 +5,7 @@ Este es un sistema de gestión de órdenes de mantenimiento desarrollado en Pyth
 ## Características principales
 - Registro de órdenes de mantenimiento con datos del cliente y descripción del equipo.
 - Asignación automática de serial (5 dígitos, secuencial).
-- Estados de seguimiento: Por revisión, En revisión, Cotización enviada, Ejecutando mantenimiento, Finalizada.
+- Estados de seguimiento: Por revisión, En revisión, Cotización enviada, Ejecutando mantenimiento, Finalizado.
 - Registro de fechas clave: ingreso, cotización enviada, inicio de mantenimiento, entrega.
 - Cálculo automático de duración del mantenimiento.
 - Búsqueda de órdenes por nombre del cliente o número de serial.
@@ -18,7 +18,8 @@ Este es un sistema de gestión de órdenes de mantenimiento desarrollado en Pyth
 
 ### Instalación de dependencias:
 ```bash
-pip install customtkinter
+pip install -r requirements.txt
+```
 
 # Sistema de Gestión – Documentación del Proyecto
 
@@ -51,13 +52,13 @@ git --version
 Abrir una terminal y ejecutar:
 
 ```bash
-git clone [URL_DEL_REPOSITORIO](https://github.com/ErikGavilan/sistema-mantenimiento-impofer)
+git clone https://github.com/ErikGavilan/sistema-mantenimiento-impofer.git
 ```
 
 Ingresar a la carpeta del proyecto:
 
 ```bash
-cd NOMBRE_DEL_PROYECTO
+cd sistema-mantenimiento-impofer
 ```
 
 ### Paso 2. Crear un entorno virtual
@@ -69,7 +70,7 @@ python -m venv venv
 ```
 o 
 
-Ctrl + shift + p -> Python: create Enviorement 
+Ctrl + Shift + P → Python: Create Environment 
 
 Activar el entorno virtual:
 
@@ -79,7 +80,13 @@ Activar el entorno virtual:
 venv\Scripts\activate
 ```
 
-## 3. Ejecución del sistema
+### Paso 3. Instalar las dependencias
+
+```bash
+pip install -r requirements.txt
+```
+
+## 4. Ejecución del sistema
 
 Una vez instaladas las dependencias, ejecutar el siguiente comando desde la carpeta principal del proyecto:
 
@@ -91,7 +98,7 @@ Este comando inicia la aplicación y ejecuta el archivo principal del sistema.
 
 **Importante:** antes de ejecutar el programa, verificar que el entorno virtual esté activado y que todas las dependencias estén instaladas.
 
-## 4. Flujo de trabajo y contribución al proyecto
+## 5. Flujo de trabajo y contribución al proyecto
 
 Para mantener organizado el código y evitar modificaciones directas sobre la rama principal, todos los integrantes deben trabajar mediante ramas independientes y Pull Requests.
 
@@ -171,7 +178,7 @@ Después de completar la fusión, el código actualizado estará disponible para
 
 **Importante:** no se deben realizar modificaciones directamente sobre `main`. Todos los cambios deben pasar por un Pull Request.
 
-## 5. Buenas prácticas de desarrollo
+## 6. Buenas prácticas de desarrollo
 
 Para mantener la calidad y organización del proyecto, se recomienda:
 
@@ -184,7 +191,7 @@ Para mantener la calidad y organización del proyecto, se recomienda:
 - Documentar las nuevas funcionalidades y modificaciones.
 - Mantener actualizado el archivo `requirements.txt` cuando se agreguen dependencias.
 
-## 6. Documentación de historias de usuario
+## 7. Documentación de historias de usuario
 
 Para conocer los requerimientos, funcionalidades y necesidades del sistema, consultar el siguiente documento:
 
@@ -192,7 +199,7 @@ Para conocer los requerimientos, funcionalidades y necesidades del sistema, cons
 
 Este archivo contiene la documentación de las historias de usuario asociadas al desarrollo del proyecto.
 
-## 7. Comandos Git de referencia
+## 8. Comandos Git de referencia
 
 | Comando | Función |
 |---|---|
@@ -204,6 +211,29 @@ Este archivo contiene la documentación de las historias de usuario asociadas al
 | `git commit -m "mensaje"` | Registrar los cambios. |
 | `git push origin nombre` | Subir la rama a GitHub. |
 | `git checkout main` | Cambiar a la rama principal. |
+
+## 9. Estructura del código (versión 2.0)
+
+En la versión 2.0 el sistema se refactorizó para eliminar los malos olores del código sin cambiar su comportamiento (ver [docs/malos-olores.md](docs/malos-olores.md)).
+
+| Archivo | Contenido |
+|---|---|
+| `main.py` | Punto de entrada: llama a `gui.iniciar_gui()`. |
+| `backend.py` | `EstadoOrden` (Enum con los estados), `Orden` (`@dataclass` con `resumen()`) y `GestorOrdenes`, que guarda las órdenes y las crea, lista, actualiza, busca y elimina. |
+| `gui.py` | Clase `AppOrdenes`, con un método por panel de la ventana, y la función `obtener_id_seleccionado()`. |
+| `tests/test_backend.py` | Pruebas unitarias de `GestorOrdenes` y `Orden`. |
+
+Para agregar un estado nuevo basta con añadirlo a `EstadoOrden` (y, si registra una fecha, a `CAMPO_FECHA_POR_ESTADO`); el menú de la ventana se actualiza solo.
+
+## 10. Pruebas automatizadas
+
+Desde la carpeta del proyecto:
+
+```bash
+python -m unittest -v
+```
+
+Todas las pruebas deben pasar antes de crear un Pull Request.
 
 ---
 
